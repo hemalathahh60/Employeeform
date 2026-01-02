@@ -1,0 +1,104 @@
+<div class="form-container">
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+    <h2>Employee Registration Form</h2>
+
+    <!-- Full Name -->
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" formControlName="full_name" placeholder="Enter name">
+      <small *ngIf="employeeForm.get('full_name')?.invalid && employeeForm.get('full_name')?.touched">
+        Name is required (min 3 chars)
+      </small>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="email@company.com">
+      <small *ngIf="employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid">
+        Enter valid email
+      </small>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="text" formControlName="phone" placeholder="10-digit phone number">
+      <small *ngIf="employeeForm.get('phone')?.invalid && employeeForm.get('phone')?.touched">
+        Enter valid 10-digit phone number
+      </small>
+    </div>
+
+    <!-- Department & Gender -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Department</label>
+        <select formControlName="department">
+          <option value="">Select Department</option>
+          <!--<option value="it">IT</option>
+          <option value="hr">HR</option>
+          <option value="sales">Sales</option>
+          <option value="finance">Finance</option>
+          <option value="customerservice">Customer Service</option>-->
+          <option *ngFor="let dept of departmentList" [value]="dept.dept_id">
+            {{ dept.name }}
+          </option>
+        </select>
+        <small *ngIf="employeeForm.get('department')?.invalid && employeeForm.get('department')?.touched">
+          Department is required
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+          <label><input type="radio" value="male" formControlName="gender"> Male</label>
+          <label><input type="radio" value="female" formControlName="gender"> Female</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="form-group">
+      <label>Address</label>
+      <textarea rows="3" formControlName="address" placeholder="Enter address"></textarea>
+    </div>
+
+    <!-- Address Proof -->
+    <div class="form-group">
+      <label>Address Proof</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" formControlName="aadhaar"> Aadhaar</label>
+        <label><input type="checkbox" formControlName="pan"> PAN</label>
+        <label><input type="checkbox" formControlName="voter"> Voter</label>
+      </div>
+      <small *ngIf="employeeForm.errors?.['proofRequired'] && employeeForm.touched">
+        Select at least one proof
+      </small>
+    </div>
+
+    <!-- Upload Document -->
+    <div class="form-group">
+      <label>Upload Document</label>
+      <input type="file" #fileInput name="files" multiple (change)="onFileSelect($event)">
+
+      <p *ngIf="existingDocumentName && isEditMode" class="file-name">
+      Existing File: <b>{{ existingDocumentName }}</b></p>
+
+    </div>
+
+    <!-- Skills -->
+    <div class="form-group">
+      <label>Skills</label>
+      <input type="text" formControlName="skills" placeholder="e.g. Angular, Java">
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-row">
+      <button type="submit" [disabled]="employeeForm.invalid">Register</button>
+      <button type="button" class="reset-btn" (click)="resetForm()">Reset</button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,136 @@
+/* Container */
+.form-container {
+  max-width: 550px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Heading */
+h2 {
+  text-transform: uppercase;
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1e5fa3;
+  font-weight: 600;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Row layout */
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  padding: 10px;
+  border: 2px solid #4a90e2; /* 🔵 Blue border */
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Focus effect */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #1c6fd5;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(28, 111, 213, 0.15);
+}
+
+/* Radio & checkbox groups */
+.radio-group,
+.checkbox-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+/* Error text */
+small {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* Buttons row */
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Buttons */
+button {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Register button */
+button[type="submit"] {
+  background-color: #1c6fd5;
+  color: #ffffff;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #155bb5;
+  transform: translateY(-1px);
+}
+
+/* Disabled submit */
+button:disabled {
+  background-color: #b0c7e8;
+  cursor: not-allowed;
+}
+
+/* Reset button */
+.reset-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.reset-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Success message */
+.success-msg {
+  background-color: #eaf4ff;
+  border: 1px solid #4a90e2;
+  color: #1c6fd5;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}

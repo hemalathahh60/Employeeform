@@ -1,0 +1,79 @@
+<div class="table-container">
+  <h2>Employee List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Emp_id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Department</th>
+        <th>Gender</th>
+        <th>Address</th>
+        <th>Skills</th>
+        <th>Proofs</th>
+        <th>Document</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employeeList">
+        <td>{{ emp.emp_id}}</td>
+        <td>{{ emp.full_name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.phone }}</td>
+        <td>{{ emp.DepartmentName }}</td>
+        <td>{{ emp.gender }}</td>
+        <td>{{ emp.address }}</td>
+        <td>{{ emp.skills }}</td>
+
+        <td>
+          <span *ngIf="emp.aadhaar">Aadhaar </span>
+          <span *ngIf="emp.pan">PAN </span>
+          <span *ngIf="emp.voter">Voter</span>
+        </td>
+
+        <!--<td>{{ emp.document_path }}</td>-->
+        <td>
+          <button
+          *ngIf="emp.document_path" type="button"
+          class="view-doc-btn"
+          (click)="openDocument(emp.document_path)">View Document
+          </button>
+          <span *ngIf="!emp.document_path">No Document</span>
+        </td>
+
+        <td>
+          <button class="edit-btn" (click)="onEdit(emp)">Edit</button>
+          <button class="delete-btn" (click)="onDelete(emp.emp_id)">Delete</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="employeeList.length === 0">
+        <td colspan="10" class="no-data">No records found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================= DOCUMENT VIEWER POPUP ================= -->
+<div *ngIf="isViewerOpen" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span>{{ currentIndex + 1 }} / {{ docUrls.length }}</span>
+      <button class="close-btn" (click)="closePopup()">×</button>
+    </div>
+
+    <div class="modal-body" *ngIf="!isLoading">
+      <iframe [src]="docUrls[currentIndex]" width="100%" height="500px"></iframe>
+    </div>
+    <div *ngIf="isLoading" style="text-align:center; padding:50px;">Loading...</div>
+
+    <div class="modal-footer">
+      <button (click)="prevFile()" [disabled]="currentIndex === 0">Previous</button>
+      <button (click)="nextFile()" [disabled]="currentIndex === docUrls.length - 1">Next</button>
+    </div>
+  </div>
+</div>

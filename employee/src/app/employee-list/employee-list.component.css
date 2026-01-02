@@ -1,0 +1,245 @@
+.table-container {
+  margin: 30px auto;
+  width: 95%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+thead {
+  background-color: #007bff;
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+tbody tr:hover {
+  background-color: #e6f2ff;
+}
+
+
+.edit-btn {
+  background-color: #4CAF50;      
+  color: white;                    
+  border: none;                    
+  padding: 6px 12px;               
+  border-radius: 4px;              
+  cursor: pointer;                 
+  font-size: 14px;                 
+  transition: background-color 0.3s, transform 0.2s; 
+}
+
+
+.edit-btn:hover {
+  background-color: #45a049;       
+  transform: scale(1.05);          
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;                 
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #b52a37;
+  transform: scale(1.05);
+}
+
+.no-data {
+  text-align: center;
+  font-weight: bold;
+  color: #777;
+}
+
+.doc-link {
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.doc-link:hover {
+  color: #0056b3;
+}
+
+
+.view-doc-btn {
+  background-color: transparent;   /* transparent */
+  color: #0d6efd;                  /* blue text */
+  border: 1px solid #0d6efd;       /* blue border */
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.view-doc-btn:hover {
+  background-color: rgba(13, 110, 253, 0.1); /* light blue transparent */
+  color: #084298;
+  border-color: #084298;
+}
+
+/* Click effect */
+.view-doc-btn:active {
+  transform: scale(0.96);
+}
+
+/* .popup-controls {
+  margin-top: 10px;
+} */
+
+/* Modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal box */
+/* .modal-box {
+  background: #fff;
+  width: 500%;
+  max-width: 950px;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+} */
+
+/* Header */
+/* .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 18px;
+  border: none;
+  background: none;
+} */
+
+/* Footer buttons */
+/* .modal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.modal-footer button {
+  padding: 5px 12px;
+  cursor: pointer;
+} */
+
+/* FULL SCREEN BACKDROP */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MODAL BOX – FULL SCREEN */
+.modal-box {
+  width: 95vw;        /* almost full screen */
+  height: 95vh;       /* almost full screen */
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* HEADER */
+.modal-header {
+  height: 50px;
+  padding: 10px;
+  background: #1f1f1f;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  cursor: pointer;
+  font-size: 20px;
+  background: transparent;
+  color: white;
+  border: none;
+}
+
+/* BODY – FILE AREA */
+.modal-body {
+  flex: 1;            /* take remaining space */
+  background: #000;
+  overflow: hidden;
+}
+
+/* FILE VIEW */
+.modal-body iframe,
+.modal-body img {
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: contain;   /* FULL FILE VISIBLE */
+}
+
+/* FOOTER */
+.modal-footer {
+  height: 50px;
+  background: #f1f1f1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+}
+
+.modal-footer button {
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
