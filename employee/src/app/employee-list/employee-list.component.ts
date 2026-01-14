@@ -18,6 +18,9 @@ export class EmployeeListComponent implements OnInit {
   currentIndex = 0;
   isViewerOpen = false;
   isLoading = false;
+  documents: any[] = [];
+  
+
 
   constructor(private empService: EmployeeformService,  private sanitizer: DomSanitizer) {}
 
@@ -71,6 +74,7 @@ export class EmployeeListComponent implements OnInit {
       });
     });
   }
+
 
   // ================= NAVIGATION =================
   nextFile() {

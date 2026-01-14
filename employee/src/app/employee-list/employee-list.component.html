@@ -27,7 +27,9 @@
         <td>{{ emp.DepartmentName }}</td>
         <td>{{ emp.gender }}</td>
         <td>{{ emp.address }}</td>
-        <td>{{ emp.skills }}</td>
+        <!-- <td>{{ emp.skills }}</td> -->
+         <td>{{ emp.skill_names }}</td>
+
 
         <td>
           <span *ngIf="emp.aadhaar">Aadhaar </span>
@@ -43,6 +45,7 @@
           (click)="openDocument(emp.document_path)">View Document
           </button>
           <span *ngIf="!emp.document_path">No Document</span>
+
         </td>
 
         <td>
@@ -66,7 +69,7 @@
       <button class="close-btn" (click)="closePopup()">×</button>
     </div>
 
-    <div class="modal-body" *ngIf="!isLoading">
+    <div class="modal-body" *ngIf="!isLoading">  
       <iframe [src]="docUrls[currentIndex]" width="100%" height="500px"></iframe>
     </div>
     <div *ngIf="isLoading" style="text-align:center; padding:50px;">Loading...</div>

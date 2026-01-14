@@ -89,14 +89,62 @@
     </div>
 
     <!-- Skills -->
-    <div class="form-group">
+    <!-- <div class="form-group">
       <label>Skills</label>
       <input type="text" formControlName="skills" placeholder="e.g. Angular, Java">
+    </div> -->
+
+<!-- <div class="form-group">
+  <label>Skills</label>
+
+  <div class="skills-dropdown">
+    <div *ngFor="let skill of skillsList">
+      <label>
+        <input
+          type="checkbox"
+          [checked]="selectedSkills.includes(skill.skills_id)"
+          (change)="onSkillChange(skill.skills_id, $event)">
+        {{ skill.skills }}
+      </label>
     </div>
+  </div>
+</div> ------------------------------------------------------------------------------>
+
+<div class="form-group">
+  <label>Skills</label>
+
+  <div class="skills-dropdown">
+    <!-- Dropdown toggle button showing selected skills -->
+    <button type="button" class="dropdown-toggle" (click)="dropdownOpen = !dropdownOpen">
+      {{ selectedSkillsNames() || 'Select Skills' }}
+      <span [ngClass]="{'arrow-up': dropdownOpen, 'arrow-down': !dropdownOpen}"></span>
+    </button>
+
+    <!-- Dropdown content -->
+    <div class="dropdown-content" *ngIf="dropdownOpen">
+      <div *ngFor="let skill of skillsList">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="selectedSkills.includes(skill.skills_id)"
+            (change)="onSkillChange(skill.skills_id, $event)">
+          {{ skill.skills }}
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
 
     <!-- Buttons -->
     <div class="button-row">
-      <button type="submit" [disabled]="employeeForm.invalid">Register</button>
+      <!-- <button type="submit" [disabled]="employeeForm.invalid">Register</button> -->
+       <button type="submit" [disabled]="employeeForm.invalid || isSubmitting">
+       {{ isSubmitting ? 'Saving...' : 'Register' }}
+      </button>
+
       <button type="button" class="reset-btn" (click)="resetForm()">Reset</button>
     </div>
 

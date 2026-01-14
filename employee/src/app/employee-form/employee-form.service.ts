@@ -41,6 +41,11 @@ export class EmployeeformService {
     return this.http.get<any[]>(this.apiUrl + '/GetDepartment');
   }
 
+  // GET [Skills]
+  getSkills() {
+    return this.http.get<any[]>(this.apiUrl + '/GetSkills');
+  }
+
   // GET [Employeeform]
   getEmployeeform() {
     return this.http.get<any[]>(this.apiUrl + '/GetEmployees');
@@ -50,12 +55,7 @@ export class EmployeeformService {
   insertEmployeeform(data: any)  {
   return this.http.post(
     this.apiUrl + '/InsertEmployeeform',
-     data
-    // null,
-    // { 
-    //   params: data,
-    //   responseType: 'text'
-    //  }   
+     data  
   );
 }
 
@@ -64,11 +64,8 @@ export class EmployeeformService {
   return this.http.put(
     this.apiUrl + '/UpdateEmployeeform?emp_id=' + emp_id,
      data,
-    //null,
     { 
-      params: data,
       responseType: 'text'
-      
      }   
   );
 }
@@ -82,11 +79,10 @@ export class EmployeeformService {
   }
 
   // POST [file upload to S3]
-  uploadToS3(emp_id: number, formData: FormData) {
-  return this.http.post(
-    `http://localhost:5140/api/Employeeform/UploadToS3/${emp_id}`,
-    formData
-  );
+uploadToS3(group_id: number, formData: FormData): Observable<string> {
+  const url = `http://localhost:5140/api/Employeeform/UploadToS3/${group_id}`;
+  // Add responseType: 'text' as the third argument
+  return this.http.post(url, formData, { responseType: 'text' });
 }
 
 // GET [S3 Document File To View]
